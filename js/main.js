@@ -192,16 +192,6 @@
       onComplete: function () { document.querySelectorAll('[data-hero-fade]').forEach(function (e) { e.classList.add('is-in'); e.style.cssText = ''; }); }
     }, 1.15);
 
-  /* spotlight dourado seguindo o mouse */
-  var spot = document.querySelector('[data-spotlight]');
-  if (spot && finePointer) {
-    spot.addEventListener('pointermove', function (e) {
-      var r = spot.getBoundingClientRect();
-      spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  }
-
   /* CTA: figura sobe levemente com o scroll */
   if (document.querySelector('.cta__photo')) {
     gsap.fromTo('.cta__photo', { yPercent: 8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
