@@ -180,8 +180,9 @@
   var heroWords = splitWords(heroTitle);
   var heroImg = document.querySelector('[data-hero-media] img');
   var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from(heroImg, { scale: 1.12, duration: 2.2, ease: 'power3.out' }, 0)
-    .from('[data-hero-media]', { clipPath: 'inset(0 0 0 100%)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
+  tl.from('.hero__media .arch', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.6, ease: 'expo.inOut' }, .1)
+    .from(heroImg, { yPercent: 14, opacity: 0, duration: 1.8, ease: 'expo.out' }, .55)
+    .from('.hero__media .arch__ring', { scale: 0, opacity: 0, duration: 1, ease: 'back.out(1.7)' }, 1.3)
     .from('.orb', { opacity: 0, scale: .6, duration: 2.4, ease: 'power2.out' }, .2)
     .fromTo('.header__inner > *', { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .08, clearProps: 'transform,opacity' }, .6)
     .to('.hero__eyebrow', { opacity: 1, y: 0, duration: 1 }, .7)
@@ -201,6 +202,12 @@
     });
   }
 
+  /* CTA: figura sobe levemente com o scroll */
+  if (document.querySelector('.cta__photo')) {
+    gsap.fromTo('.cta__photo', { yPercent: 8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
+    gsap.from('.cta__figure .arch', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '.cta', start: 'top 70%', once: true } });
+  }
+
   /* faixas deslizam levemente com o scroll */
   var ribbons = document.querySelector('.ribbons');
   if (ribbons) {
@@ -208,7 +215,7 @@
   }
 
   /* parallax de saída do hero */
-  gsap.to(heroImg, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to(heroImg, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   if (matchMedia('(min-width: 1024px)').matches) gsap.to('.hero__body', { y: -60, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
 
   /* títulos com split */

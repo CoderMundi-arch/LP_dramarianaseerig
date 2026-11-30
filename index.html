@@ -17,8 +17,7 @@
 
   <link rel="preload" href="assets/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/images/hero-dark.webp" as="image" media="(min-width: 768px)">
-  <link rel="preload" href="assets/images/cta-dra-mariana-mobile.webp" as="image" media="(max-width: 767px)">
+  <link rel="preload" href="assets/images/dra-mariana-recorte-preto.webp" as="image">
   <link rel="stylesheet" href="css/style.css">
 
   <script>(function(d){d.classList.add('js');
@@ -120,10 +119,8 @@
         <span class="hero__rules"><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="hero__media" data-hero-media>
-        <picture>
-          <source media="(max-width: 767px)" srcset="assets/images/cta-dra-mariana-mobile.webp" width="585" height="1214">
-          <img src="assets/images/hero-dark.webp" alt="Dra. Mariana Seerig, otorrinolaringologista, sorrindo, sentada, de blazer preto" width="1500" height="960" fetchpriority="high">
-        </picture>
+        <span class="arch" aria-hidden="true"><i class="arch__ring"></i></span>
+        <img class="hero__photo" src="assets/images/dra-mariana-recorte-preto.webp" alt="Dra. Mariana Seerig, otorrinolaringologista, sorrindo, sentada, de blazer preto" width="631" height="837" fetchpriority="high">
       </div>
       <span class="hero__glow" aria-hidden="true"></span>
 
@@ -379,10 +376,10 @@
     <!-- CTA -->
     <section class="cta" data-curtain>
       <div class="cta__inner">
-        <picture class="cta__bg">
-          <source media="(max-width: 767px)" srcset="assets/images/hero-dra-mariana-mobile.webp" width="820" height="1243">
-          <img src="assets/images/hero-dra-mariana.webp" alt="" width="2000" height="1153" loading="lazy">
-        </picture>
+        <div class="cta__figure" aria-hidden="true">
+          <span class="arch arch--light"><i class="arch__ring"></i></span>
+          <img class="cta__photo" src="assets/images/dra-mariana-recorte-branco.webp" alt="" width="751" height="1233" loading="lazy">
+        </div>
         <span class="cta__frame" aria-hidden="true"></span>
         <span class="cta__sign" aria-hidden="true">Mariana Seerig</span>
         <div class="wrap cta__body">
